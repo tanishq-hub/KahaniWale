@@ -1,0 +1,697 @@
+/* ==========================================================================
+   Home Page — Hand-Crafted Editorial Layout (Mobile-First, Asymmetric, No Cards)
+   White + Warm Off-White surfaces with Deep Brand Green (#1B4142) ink & dark bands.
+   ========================================================================== */
+
+.home {
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- 1. Editorial Hero (Crisp White) --- */
+.hero {
+  background-color: var(--color-bg-white);
+  padding-block: var(--space-8) var(--space-16);
+}
+
+.hero__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
+  align-items: start;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.hero__eyebrow {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-brand-green);
+}
+
+.hero__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-hero);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.04;
+  color: var(--color-green-deep);
+  max-width: 13ch;
+}
+
+.hero__intro {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--color-green-muted);
+  max-width: 44ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target-min);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
+}
+
+.hero__btn--solid {
+  padding-inline: var(--space-6);
+  background-color: var(--color-brand-green);
+  color: var(--color-text-on-dark);
+}
+
+.hero__btn--solid:hover {
+  background-color: var(--color-brand-green-hover);
+}
+
+.hero__btn--text {
+  padding-inline: var(--space-2);
+  color: var(--color-brand-green);
+  border-bottom: 1px solid var(--color-border-brand);
+}
+
+.hero__btn--text:hover {
+  color: var(--color-green-deep);
+  border-bottom-color: var(--color-green-deep);
+}
+
+/* Asymmetric two-plate collage with overlapping text note */
+.hero__collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.hero__plate-main {
+  position: relative;
+}
+
+.hero__overlap-note {
+  position: relative;
+  margin-top: calc(var(--space-6) * -1);
+  margin-left: var(--space-4);
+  margin-right: var(--space-4);
+  z-index: 3;
+  background-color: var(--color-bg-paper);
+  border-left: 2px solid var(--color-brand-green);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.hero__overlap-index {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-brand-green);
+}
+
+.hero__overlap-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-base);
+  line-height: 1.4;
+  color: var(--color-green-deep);
+}
+
+.hero__plate-inset {
+  width: 62%;
+  justify-self: end;
+}
+
+/* --- 2. Prologue Note (Warm Off-White) --- */
+.prologue {
+  background-color: var(--color-bg-paper);
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.prologue__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.prologue__label {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-brand-green);
+}
+
+.prologue__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  max-width: 54ch;
+}
+
+.prologue__statement {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: 1.45;
+  color: var(--color-green-deep);
+}
+
+.prologue__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target-min);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-brand-green);
+  border-bottom: 1px solid var(--color-border-brand);
+}
+
+.prologue__link:hover {
+  color: var(--color-green-deep);
+}
+
+.prologue__owner {
+  width: min(100%, 240px);
+}
+
+/* --- 3. Featured Wedding Books (White Canvas, Varied Spreads) --- */
+.books-section {
+  background-color: var(--color-bg-white);
+  padding-block: var(--space-section-y);
+}
+
+.books-section__top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.books-section__kicker {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-brand-green);
+  margin-bottom: var(--space-2);
+}
+
+.books-section__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-3xl);
+  color: var(--color-green-deep);
+  max-width: 18ch;
+}
+
+.books-section__all-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target-min);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-brand-green);
+  border-bottom: 1px solid var(--color-border-brand);
+}
+
+.books-editorial {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4rem, 8vw, 7rem);
+}
+
+.book-spread__meta {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-brand-green);
+}
+
+.book-spread__meta--light {
+  color: var(--color-text-on-dark-muted);
+}
+
+.book-spread__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  color: var(--color-green-deep);
+}
+
+.book-spread__title--light {
+  color: var(--color-text-on-dark);
+}
+
+.book-spread__preface {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--color-green-muted);
+  max-width: 42ch;
+}
+
+.book-spread__preface--light {
+  color: var(--color-text-on-dark-muted);
+}
+
+.book-chapters__heading {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-green-soft);
+  margin-bottom: var(--space-3);
+}
+
+.book-chapters__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.book-chapters__list--compact {
+  margin-top: var(--space-4);
+}
+
+.book-chapters__list--light {
+  margin-top: var(--space-4);
+  border-top-color: var(--color-border-on-dark);
+}
+
+.book-chapters__item {
+  display: grid;
+  grid-template-columns: minmax(5.25rem, auto) minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+  align-items: baseline;
+}
+
+.book-chapters__item--light {
+  border-bottom-color: var(--color-border-on-dark);
+}
+
+.book-chapters__num {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-brand-green);
+}
+
+.book-chapters__item--light .book-chapters__num {
+  color: var(--color-text-on-dark-muted);
+}
+
+.book-chapters__name {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  color: var(--color-green-deep);
+}
+
+.book-chapters__item--light .book-chapters__name {
+  color: var(--color-text-on-dark);
+}
+
+.book-spread__read-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target-min);
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-brand-green);
+  border-bottom: 1px solid var(--color-border-brand);
+}
+
+.book-spread__read-link--light {
+  color: var(--color-text-on-dark);
+  border-bottom-color: var(--color-border-on-dark);
+}
+
+/* Book 02: Asymmetric Margin Split (Normal) */
+.book-spread--offset {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.book-spread__offset-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  order: 2;
+}
+
+.book-spread__offset-media {
+  order: 1;
+}
+
+/* Book 03: Deep-Green Overlapping Accent Block */
+.book-spread--deep {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+.book-spread__deep-panel {
+  position: relative;
+  z-index: 3;
+  background-color: var(--color-green-dark);
+  color: var(--color-text-on-dark);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  margin-top: calc(var(--space-6) * -1);
+  margin-inline: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* --- 4. Dark Deep-Green Couple Note Spread --- */
+.couple-note-section {
+  background-color: var(--color-green-dark);
+  color: var(--color-text-on-dark);
+  padding-block: var(--space-section-y);
+}
+
+.couple-note__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: end;
+}
+
+.couple-note__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.couple-note__kicker {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-text-on-dark-muted);
+}
+
+.couple-note__figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.couple-note__quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.35rem);
+  font-style: italic;
+  line-height: 1.32;
+  color: var(--color-text-on-dark);
+  max-width: 28ch;
+}
+
+.couple-note__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.couple-note__author {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-on-dark);
+}
+
+.couple-note__detail {
+  font-size: var(--text-xs);
+  color: var(--color-text-on-dark-muted);
+}
+
+.couple-note__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  width: min(100%, 280px);
+}
+
+.couple-note__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target-min);
+  font-size: var(--text-sm);
+  color: var(--color-text-on-dark);
+  border-bottom: 1px solid var(--color-border-on-dark);
+}
+
+.couple-note__more:hover {
+  opacity: 0.78;
+}
+
+/* --- 5. Closing Conversation Band (Warm Off-White) --- */
+.closing-invite {
+  background-color: var(--color-bg-paper);
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.closing-invite__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: end;
+}
+
+.closing-invite__kicker {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-brand-green);
+  margin-bottom: var(--space-2);
+}
+
+.closing-invite__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  color: var(--color-green-deep);
+  max-width: 22ch;
+}
+
+.closing-invite__action-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.closing-invite__text {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--color-green-muted);
+  max-width: 38ch;
+}
+
+.closing-invite__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.closing-invite__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target-min);
+  padding-inline: var(--space-6);
+  background-color: var(--color-brand-green);
+  color: var(--color-text-on-dark);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  transition: background-color var(--duration-fast) var(--ease-editorial);
+}
+
+.closing-invite__btn:hover {
+  background-color: var(--color-brand-green-hover);
+}
+
+.closing-invite__ig {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target-min);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-brand-green);
+  border-bottom: 1px solid var(--color-border-brand);
+}
+
+.closing-invite__ig:hover {
+  color: var(--color-green-deep);
+  border-bottom-color: var(--color-green-deep);
+}
+
+/* --- Skeleton & Feedback --- */
+.books-skeleton {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+.books-skeleton__block {
+  height: 280px;
+  background-color: var(--color-bg-linen);
+}
+
+.books-skeleton__block--short {
+  height: 160px;
+}
+
+.sheet-feedback {
+  padding: var(--space-6);
+  background-color: var(--color-bg-paper);
+  border: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.sheet-feedback--dark {
+  background-color: var(--color-green-darker);
+  border-color: var(--color-border-on-dark);
+  color: var(--color-text-on-dark);
+}
+
+.sheet-feedback__message {
+  font-size: var(--text-sm);
+}
+
+.sheet-feedback__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target-min);
+  padding-inline: var(--space-5);
+  border: 1px solid var(--color-brand-green);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-brand-green);
+}
+
+/* ==========================================================================
+   Responsive Asymmetric Grids (>= 768px & >= 1024px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .books-section__top {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .prologue__layout {
+    grid-template-columns: 140px 1fr 220px;
+    gap: var(--space-8);
+    align-items: end;
+  }
+
+  .book-spread--offset {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--space-10);
+  }
+
+  .book-spread__offset-text {
+    order: 1;
+  }
+
+  .book-spread__offset-media {
+    order: 2;
+  }
+
+  .couple-note__layout {
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: var(--space-10);
+  }
+
+  .closing-invite__layout {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--space-10);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: var(--space-12) var(--space-20);
+  }
+
+  .hero__layout {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: var(--space-12);
+  }
+
+  .hero__copy {
+    padding-top: var(--space-10);
+  }
+
+  .hero__collage {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__plate-main {
+    width: 78%;
+    justify-self: end;
+  }
+
+  .hero__overlap-note {
+    position: absolute;
+    left: -5.5rem;
+    bottom: 2.25rem;
+    margin: 0;
+    max-width: 19rem;
+  }
+
+  .hero__plate-inset {
+    width: 42%;
+    justify-self: start;
+    margin-top: -5.5rem;
+    z-index: 2;
+  }
+
+  .book-spread--deep {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .book-spread__deep-panel {
+    margin: 0;
+    margin-left: -4.5rem;
+  }
+}

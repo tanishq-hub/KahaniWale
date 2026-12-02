@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Featured Stories Curved Photo-Wall (3D Curved Wall + 2D Slider Fallback)
+   Deep Pine Green (#132F30) stage with warm off-white paper plates.
+   ========================================================================== */
+
+.featured-wall {
+  background-color: var(--color-green-dark);
+  color: var(--color-text-on-dark);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.featured-wall__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.featured-wall__kicker {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-text-on-dark-muted);
+  margin-bottom: var(--space-1);
+}
+
+.featured-wall__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  color: var(--color-text-on-dark);
+}
+
+.featured-wall__hint {
+  font-size: var(--text-sm);
+  color: var(--color-text-on-dark-muted);
+}
+
+/* --- 3D Curved Wall Stage --- */
+.wall-3d__stage {
+  width: 100%;
+  height: clamp(320px, 46dvh, 470px);
+  cursor: grab;
+  user-select: none;
+  overflow: hidden;
+}
+
+.wall-3d__stage:active {
+  cursor: grabbing;
+}
+
+.wall-3d__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-on-dark);
+}
+
+.wall-3d__meta {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-text-on-dark-muted);
+}
+
+.wall-3d__story-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  color: var(--color-text-on-dark);
+  margin-top: 2px;
+}
+
+.wall-3d__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.wall-3d__nav-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.wall-3d__open-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target-min);
+  padding-inline: var(--space-5);
+  background-color: var(--color-bg-paper);
+  color: var(--color-green-deep);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  transition: opacity var(--duration-fast) var(--ease-editorial);
+}
+
+.wall-3d__open-link:hover {
+  opacity: 0.88;
+}
+
+/* --- 2D Scroll-Snap Slider Fallback (Weak Phones / Reduced Motion) --- */
+.wall-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.wall-fallback__track {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.wall-fallback__track::-webkit-scrollbar {
+  display: none;
+}
+
+.wall-fallback__slide {
+  flex: 0 0 82%;
+  scroll-snap-align: start;
+}
+
+.wall-fallback__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.wall-fallback__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wall-fallback__meta {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-text-on-dark-muted);
+}
+
+.wall-fallback__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  color: var(--color-text-on-dark);
+}
+
+.wall-fallback__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.wall-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-target-min);
+  min-height: var(--tap-target-min);
+  border: 1px solid var(--color-border-on-dark);
+  color: var(--color-text-on-dark);
+  font-size: 1rem;
+  transition: background-color var(--duration-fast) var(--ease-editorial);
+}
+
+.wall-nav-btn:hover:not(:disabled) {
+  background-color: var(--color-brand-green);
+}
+
+.wall-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.wall-counter {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  color: var(--color-text-on-dark-muted);
+}
+
+@media (min-width: 640px) {
+  .wall-fallback__slide {
+    flex: 0 0 46%;
+  }
+}
+
+@media (min-width: 768px) {
+  .featured-wall__header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .wall-3d__footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wall-fallback__slide {
+    flex: 0 0 32%;
+  }
+}

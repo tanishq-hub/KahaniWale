@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Personal Work Listing Page — Large Parallax Project Cards (1-Col on Mobile)
+   ========================================================================== */
+
+.personal-work-page {
+  background-color: var(--color-bg-white);
+  min-height: calc(var(--viewport-full) - var(--header-height));
+  padding-block: var(--space-10) var(--space-section-y);
+}
+
+.personal-work__header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: end;
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--color-border-subtle);
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.personal-work__kicker {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-brand-green);
+  margin-bottom: var(--space-2);
+}
+
+.personal-work__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-hero);
+  color: var(--color-green-deep);
+}
+
+.personal-work__intro {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--color-green-muted);
+  max-width: 44ch;
+}
+
+/* Strictly single-column on phones */
+.personal-work__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(3.5rem, 7vw, 6rem);
+}
+
+.pw-project-card__link {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: end;
+}
+
+.pw-project-card__media {
+  width: 100%;
+}
+
+.pw-project-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+}
+
+.pw-project-card__meta {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-brand-green);
+}
+
+.pw-project-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-3xl);
+  color: var(--color-green-deep);
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.pw-project-card__link:hover .pw-project-card__title {
+  color: var(--color-brand-green);
+}
+
+.pw-project-card__description {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--color-green-muted);
+  max-width: 46ch;
+}
+
+.pw-project-card__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target-min);
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-brand-green);
+  border-bottom: 1px solid var(--color-border-brand);
+}
+
+.personal-work__skeleton {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+.personal-work__skeleton-card {
+  aspect-ratio: 16 / 10;
+  background-color: var(--color-bg-linen);
+}
+
+.personal-work__feedback {
+  padding: var(--space-6);
+  background-color: var(--color-bg-paper);
+  border: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.personal-work__retry-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target-min);
+  padding-inline: var(--space-5);
+  background-color: var(--color-brand-green);
+  color: var(--color-text-on-dark);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .personal-work__header {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pw-project-card__link {
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: var(--space-10);
+  }
+
+  .pw-project-card--alt .pw-project-card__link {
+    grid-template-columns: 0.65fr 1.35fr;
+  }
+
+  .pw-project-card--alt .pw-project-card__media {
+    order: 2;
+  }
+
+  .pw-project-card--alt .pw-project-card__body {
+    order: 1;
+    padding-right: var(--space-4);
+  }
+}

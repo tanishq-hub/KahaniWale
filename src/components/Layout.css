@@ -1,0 +1,11 @@
+.site-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--viewport-full);
+}
+
+.site-main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}

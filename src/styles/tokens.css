@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Design Tokens — KahaniWale
+   Exact logo green (#1B4142) on white & warm off-white, with deep shades of
+   the same green for body ink and dark editorial sections.
+   No gold, no gradients, no glow, no neon.
+   ========================================================================== */
+
+:root {
+  /* --- Exact Logo Green & Same-Hue Shades --- */
+  --color-brand-green: #1b4142;
+  --color-brand-green-hover: #143334;
+  --color-green-deep: #0f2627;
+  --color-green-dark: #132f30;
+  --color-green-darker: #0c1f20;
+  --color-green-muted: #3c595a;
+  --color-green-soft: #5d7879;
+  --color-green-tint: rgba(27, 65, 66, 0.08);
+
+  /* --- Surfaces: White, Warm Off-White, Deep Green Dark Sections --- */
+  --color-bg-white: #ffffff;
+  --color-bg-paper: #f7f4ec;
+  --color-bg-linen: #ede8dc;
+
+  /* Semantic aliases */
+  --color-bg-primary: var(--color-bg-white);
+  --color-bg-elevated: var(--color-bg-paper);
+  --color-bg-surface: var(--color-bg-linen);
+  --color-bg-dark: var(--color-green-dark);
+  --color-bg-dark-deep: var(--color-green-darker);
+
+  /* --- Ink & Borders --- */
+  --color-text-primary: var(--color-green-deep);
+  --color-text-secondary: var(--color-green-muted);
+  --color-text-muted: var(--color-green-soft);
+  --color-text-on-dark: #f7f4ec;
+  --color-text-on-dark-muted: #bdd0d0;
+
+  --color-border-subtle: rgba(15, 38, 39, 0.14);
+  --color-border-strong: rgba(15, 38, 39, 0.3);
+  --color-border-brand: rgba(27, 65, 66, 0.45);
+  --color-border-on-dark: rgba(247, 244, 236, 0.22);
+
+  /* --- Typography: Two Fonts with Character --- */
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+  --text-2xl: clamp(1.65rem, 1.3rem + 1.3vw, 2.35rem);
+  --text-3xl: clamp(2.15rem, 1.6rem + 2.2vw, 3.35rem);
+  --text-hero: clamp(2.55rem, 1.85rem + 3.2vw, 4.5rem);
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --leading-tight: 1.06;
+  --leading-snug: 1.24;
+  --leading-normal: 1.58;
+  --leading-relaxed: 1.72;
+
+  --tracking-tight: -0.022em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.08em;
+  --tracking-widest: 0.16em;
+
+  /* --- Spacing Scale --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --space-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --space-section-y: clamp(3.5rem, 7vw, 6.5rem);
+
+  /* --- Layout & Viewport --- */
+  --container-max: 1320px;
+  --header-height: 76px;
+  --viewport-full: 100dvh;
+  --tap-target-min: 44px;
+
+  /* --- Radii --- */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+
+  /* --- Motion (Restrained Editorial Timing) --- */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 540ms;
+
+  /* --- Z-index Layers --- */
+  --z-base: 1;
+  --z-header: 100;
+  --z-overlay: 200;
+}

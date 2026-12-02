@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+*.local
+
+# Environment variables (keep API keys out of git)
+.env
+.env.*
+!.env.example
+
+# Editor & OS files
+.DS_Store
+.vscode/
+.idea/

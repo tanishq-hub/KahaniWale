@@ -1,0 +1,12 @@
+.text-reveal {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-reveal,
+  .text-reveal > * {
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}

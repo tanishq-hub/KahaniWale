@@ -1,0 +1,296 @@
+/* ==========================================================================
+   Portfolio Page — Contact Sheet Layout on Warm Off-White & White
+   No gradients, no gold, clean editorial borders & asymmetric plate sizing.
+   ========================================================================== */
+
+.portfolio-page {
+  background-color: var(--color-bg-paper);
+  min-height: calc(var(--viewport-full) - var(--header-height));
+  padding-block: var(--space-10) var(--space-section-y);
+}
+
+.portfolio-page__header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: end;
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--color-border-subtle);
+  margin-bottom: var(--space-6);
+}
+
+.portfolio-page__eyebrow {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-brand-green);
+  margin-bottom: var(--space-2);
+}
+
+.portfolio-page__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-hero);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-tight);
+  color: var(--color-green-deep);
+}
+
+.portfolio-page__intro {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--color-green-muted);
+  max-width: 42ch;
+}
+
+/* --- Editorial Ink Filter Tabs (44px+ Tap Targets) --- */
+.portfolio-filters {
+  margin-bottom: var(--space-8);
+}
+
+.portfolio-filters__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.portfolio-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: var(--tap-target-min);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-bg-white);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--color-green-muted);
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
+}
+
+.portfolio-filter-btn:hover {
+  border-color: var(--color-brand-green);
+  color: var(--color-brand-green);
+}
+
+.portfolio-filter-btn--active {
+  background-color: var(--color-brand-green);
+  border-color: var(--color-brand-green);
+  color: var(--color-text-on-dark);
+}
+
+.portfolio-filter-btn--active:hover {
+  color: var(--color-text-on-dark);
+}
+
+/* --- Masonry Grid (2 Columns on Phones, 3 on Tablet/Desktop) --- */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--masonry-cols, 2), minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.masonry-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.masonry-card__button {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--tap-target-min);
+  text-align: left;
+  padding: 0;
+}
+
+.masonry-card__media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-bg-linen);
+}
+
+.masonry-card__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-editorial);
+}
+
+.masonry-card__media--loaded .masonry-card__img {
+  opacity: 1;
+}
+
+.masonry-card__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.masonry-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  color: var(--color-green-deep);
+  line-height: 1.3;
+}
+
+.masonry-card {
+  min-width: 0;
+}
+
+.masonry-card__category {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-green-soft);
+}
+
+/* --- Varied Starter Specimen Plates (when Sheets isn't wired yet) --- */
+.portfolio-starter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.starter-plate {
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.starter-plate__frame {
+  width: 100%;
+  padding: var(--space-4);
+  background-color: var(--color-bg-white);
+  border: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 4 / 5;
+}
+
+.starter-plate--tall .starter-plate__frame {
+  aspect-ratio: 3 / 4;
+}
+
+.starter-plate--square .starter-plate__frame {
+  aspect-ratio: 1 / 1;
+}
+
+.starter-plate--landscape .starter-plate__frame {
+  aspect-ratio: 4 / 3;
+}
+
+.starter-plate--green .starter-plate__frame {
+  background-color: var(--color-green-dark);
+  border-color: var(--color-green-dark);
+  color: var(--color-text-on-dark);
+}
+
+.starter-plate__num {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-brand-green);
+}
+
+.starter-plate--green .starter-plate__num {
+  color: var(--color-text-on-dark-muted);
+}
+
+.starter-plate__cat {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.starter-plate__caption {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  color: var(--color-green-deep);
+}
+
+/* --- Loading & Feedback --- */
+.portfolio-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.portfolio-skeleton-card {
+  aspect-ratio: 4 / 5;
+  background-color: var(--color-bg-linen);
+}
+
+.portfolio-skeleton-card--tall {
+  aspect-ratio: 3 / 4;
+}
+
+.portfolio-feedback {
+  padding: var(--space-6);
+  background-color: var(--color-bg-white);
+  border: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.portfolio-feedback__message {
+  font-size: var(--text-sm);
+  color: var(--color-green-muted);
+}
+
+.portfolio-feedback__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target-min);
+  padding-inline: var(--space-5);
+  background-color: var(--color-brand-green);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-text-on-dark);
+}
+
+@media (min-width: 768px) {
+  .portfolio-page__header {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+
+  .masonry-grid,
+  .masonry-column {
+    gap: var(--space-6);
+  }
+
+  .portfolio-starter-grid,
+  .portfolio-skeleton-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masonry-card__img {
+    transition: none;
+  }
+}
