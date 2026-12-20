@@ -1,154 +1,160 @@
-import { useEffect, useRef, useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
-import logoMarkWebp from '../assets/kahaniwale-logo.webp';
-import logoMarkPng from '../assets/kahaniwale-logo-sm.png';
-import { NAV_ROUTES } from '../data/routes';
-import { useSmoothScroll } from './motion';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { siteConfig } from '../config/siteConfig';
 import './Navbar.css';
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
-  const toggleBtnRef = useRef(null);
-  const { stopScroll, startScroll } = useSmoothScroll();
+  const [openForPath, setOpenForPath] = useState(null);
+  const mobileOpen = openForPath === pathname;
+
+  const toggleMobile = () => {
+    setOpenForPath((prev) => (prev === pathname ? null : pathname));
+  };
+
+  const closeMobile = () => setOpenForPath(null);
 
   useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
-    if (!isOpen) {
+    if (!mobileOpen) {
       document.body.style.overflow = '';
-      startScroll();
       return;
     }
-
     document.body.style.overflow = 'hidden';
-    stopScroll();
-
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setIsOpen(false);
-        toggleBtnRef.current?.focus();
-      }
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setOpenForPath(null);
     };
-
-    const handleResize = () => {
-      if (window.innerWidth >= 1024) {
-        setIsOpen(false);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('resize', handleResize);
-
+    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
-      startScroll();
-      window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [isOpen, stopScroll, startScroll]);
+  }, [mobileOpen]);
+
+  const primaryLinks = siteConfig.navigation.filter((item) => !item.isCta);
+  const ctaLink = siteConfig.navigation.find((item) => item.isCta);
 
   return (
-    <header className={`navbar ${isOpen ? 'navbar--open' : ''}`}>
-      <div className="container navbar__inner">
-        <NavLink to="/" className="navbar__brand" aria-label="KahaniWale — Home">
-          <picture className="navbar__logo-picture">
-            <source srcSet={logoMarkWebp} type="image/webp" />
-            <img
-              src={logoMarkPng}
-              alt=""
-              className="navbar__logo-mark"
-              width="42"
-              height="42"
-              decoding="async"
-            />
-          </picture>
-          <span className="navbar__brand-text">
-            <span className="navbar__brand-name">KahaniWale</span>
-            <span className="navbar__brand-sub">Wedding Stories</span>
-          </span>
-        </NavLink>
-
-        {/* Desktop horizontal navigation */}
-        <nav className="navbar__desktop" aria-label="Primary navigation">
-          <ul className="navbar__desktop-list">
-            {NAV_ROUTES.map((route) => (
-              <li key={route.path}>
-                <NavLink
-                  to={route.path}
-                  end={route.path === '/'}
-                  className={({ isActive }) =>
-                    `navbar__link ${isActive ? 'navbar__link--active' : ''}`
-                  }
-                >
-                  {route.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Mobile menu toggle (44px+ tap target) */}
-        <button
-          ref={toggleBtnRef}
-          type="button"
-          className="navbar__toggle"
-          aria-expanded={isOpen}
-          aria-controls="mobile-nav-overlay"
-          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          onClick={() => setIsOpen((prev) => !prev)}
-        >
-          <span className="navbar__toggle-box" aria-hidden="true">
-            <span className="navbar__toggle-line navbar__toggle-line--top" />
-            <span className="navbar__toggle-line navbar__toggle-line--mid" />
-            <span className="navbar__toggle-line navbar__toggle-line--bot" />
-          </span>
-        </button>
-      </div>
-
-      {/* Full-screen 100dvh deep-green mobile navigation */}
-      <div
-        id="mobile-nav-overlay"
-        className={`navbar__overlay ${isOpen ? 'navbar__overlay--visible' : ''}`}
-        aria-hidden={!isOpen}
-        inert={!isOpen ? '' : undefined}
+    <>
+      <header
+        className={`kw-header ${scrolled ? 'kw-header--scrolled' : ''} ${
+          pathname === '/' && !scrolled ? 'kw-header--over-hero' : ''
+        }`}
       >
-        <div className="container navbar__overlay-inner">
-          <nav className="navbar__mobile-nav" aria-label="Mobile navigation">
-            <p className="navbar__overlay-kicker">Table of Contents</p>
-            <ul className="navbar__mobile-list">
-              {NAV_ROUTES.map((route, idx) => (
-                <li
-                  key={route.path}
-                  className="navbar__mobile-item"
-                  style={{ '--stagger-index': idx }}
-                >
+        <div className="kw-container kw-header__inner">
+          <Link to="/" className="kw-brand" aria-label="Kahani Wale — Home">
+            <span className="kw-brand__emblem">
+              <img
+                src={siteConfig.brand.logoSrc}
+                alt="Kahani Wale logo"
+                className="kw-brand__logo"
+              />
+            </span>
+            <span className="kw-brand__text">
+              <span className="kw-brand__name">{siteConfig.brand.name}</span>
+              <span className="kw-brand__tag">{siteConfig.brand.tagline}</span>
+            </span>
+          </Link>
+
+          <nav className="kw-nav" aria-label="Primary Navigation">
+            <ul className="kw-nav__list">
+              {primaryLinks.map((item) => (
+                <li key={item.path}>
                   <NavLink
-                    to={route.path}
-                    end={route.path === '/'}
-                    onClick={() => setIsOpen(false)}
+                    to={item.path}
+                    end={item.path === '/'}
                     className={({ isActive }) =>
-                      `navbar__mobile-link ${isActive ? 'navbar__mobile-link--active' : ''}`
+                      `kw-nav__link ${isActive ? 'kw-nav__link--active' : ''}`
                     }
                   >
-                    <span className="navbar__mobile-index">{route.index}</span>
-                    <span className="navbar__mobile-label">{route.label}</span>
+                    {item.label}
                   </NavLink>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <div className="navbar__overlay-footer">
-            <span className="navbar__overlay-rule" aria-hidden="true" />
-            <p className="navbar__overlay-caption">
-              KahaniWale · Quietly told wedding stories
-            </p>
+          <div className="kw-header__actions">
+            {ctaLink && (
+              <NavLink
+                to={ctaLink.path}
+                className={({ isActive }) =>
+                  `kw-nav-cta ${isActive ? 'kw-nav-cta--active' : ''}`
+                }
+              >
+                <span>{ctaLink.label}</span>
+                <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+              </NavLink>
+            )}
+
+            <button
+              type="button"
+              className="kw-menu-toggle"
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+              aria-controls="kw-mobile-drawer"
+              onClick={toggleMobile}
+            >
+              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div
+        id="kw-mobile-drawer"
+        className={`kw-mobile-drawer ${mobileOpen ? 'kw-mobile-drawer--open' : ''}`}
+        aria-hidden={!mobileOpen}
+      >
+        <div className="kw-mobile-drawer__inner kw-container">
+          <span className="kw-eyebrow">Navigation</span>
+          <nav aria-label="Mobile Navigation">
+            <ul className="kw-mobile-drawer__list">
+              {siteConfig.navigation.map((item, idx) => (
+                <li
+                  key={item.path}
+                  className="kw-mobile-drawer__item"
+                  style={{ '--stagger': `${idx * 60}ms` }}
+                >
+                  <NavLink
+                    to={item.path}
+                    end={item.path === '/'}
+                    className={({ isActive }) =>
+                      `kw-mobile-drawer__link ${
+                        item.isCta ? 'kw-mobile-drawer__link--cta' : ''
+                      } ${isActive ? 'kw-mobile-drawer__link--active' : ''}`
+                    }
+                    onClick={closeMobile}
+                  >
+                    <span className="kw-mono-meta kw-mobile-drawer__num">
+                      0{idx + 1}
+                    </span>
+                    <span className="kw-mobile-drawer__label">{item.label}</span>
+                    <ArrowUpRight size={22} aria-hidden="true" />
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="kw-mobile-drawer__meta">
+            <a href={`mailto:${siteConfig.contact.email}`} className="kw-mono-meta">
+              {siteConfig.contact.email}
+            </a>
+            <a href={siteConfig.contact.phoneHref} className="kw-mono-meta">
+              {siteConfig.contact.phone}
+            </a>
           </div>
         </div>
       </div>
-    </header>
+    </>
   );
 }

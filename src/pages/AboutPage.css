@@ -1,0 +1,207 @@
+/* 1. WE ARE KAHANI WALE */
+.kw-about-intro {
+  padding-top: calc(var(--nav-height) + clamp(1.75rem, 3.8vw, 3rem));
+  padding-bottom: clamp(2.25rem, 4.2vw, 3.4rem);
+  position: relative;
+  border-bottom: 1px solid var(--kw-line-dark);
+}
+
+.kw-about-intro__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 3.8vw, 3.5rem);
+  align-items: center;
+}
+
+@media (min-width: 920px) {
+  .kw-about-intro__grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.kw-about-intro__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.kw-about-intro__title {
+  color: var(--kw-ivory);
+  font-weight: 400;
+  font-size: clamp(2.65rem, 5.4vw, 4.75rem);
+}
+
+.kw-about-intro__lead {
+  color: rgba(244, 239, 228, 0.86);
+  max-width: 48ch;
+}
+
+.kw-about-intro__tag {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--kw-line-dark-strong);
+  color: var(--kw-gold);
+  font-size: 0.76rem;
+}
+
+.kw-about-intro__media {
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--kw-line-dark-strong);
+  border-radius: var(--radius-sharp);
+  background-color: var(--kw-pine-abyss);
+}
+
+/* SHARED BAND RHYTHM */
+.kw-about-band {
+  padding-block: clamp(2.35rem, 4vw, 3.4rem);
+}
+
+.kw-about-head {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--kw-line-light);
+}
+
+.kw-about-head--dark {
+  border-bottom-color: var(--kw-line-dark);
+}
+
+@media (min-width: 860px) {
+  .kw-about-head {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.kw-about-head__title {
+  margin-top: 0.35rem;
+  font-weight: 400;
+}
+
+.kw-about-head__note {
+  max-width: 42ch;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--kw-ink-muted-light);
+}
+
+.kw-about-head__note--light {
+  color: var(--kw-text-muted);
+}
+
+/* 2. OUR STORY */
+.kw-about-story {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 3.8vw, 3.4rem);
+  align-items: center;
+}
+
+@media (min-width: 920px) {
+  .kw-about-story {
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+}
+
+.kw-about-story__media {
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--kw-line-light-strong);
+  border-radius: var(--radius-sharp);
+}
+
+.kw-about-story__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.kw-about-story__title {
+  color: var(--kw-ink-on-light);
+  font-weight: 400;
+}
+
+.kw-about-story__sub {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.12rem, 1.65vw, 1.38rem);
+  letter-spacing: -0.01em;
+  color: var(--kw-pine);
+}
+
+.kw-about-story__lead {
+  font-size: 1rem;
+  line-height: 1.58;
+  color: var(--kw-ink-on-light);
+  max-width: 52ch;
+}
+
+.kw-about-story__paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  color: var(--kw-ink-muted-light);
+  font-size: 0.93rem;
+  line-height: 1.62;
+  max-width: 52ch;
+}
+
+/* 3. WHAT DRIVES US — 4 EDITORIAL VALUE COLUMNS (NO GENERIC CARDS) */
+.kw-drives-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+@media (min-width: 600px) {
+  .kw-drives-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .kw-drives-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.kw-drives-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--kw-line-dark-strong);
+}
+
+.kw-drives-item__top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.kw-drives-item__num {
+  color: var(--kw-gold);
+  font-size: 0.72rem;
+}
+
+.kw-drives-item__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.38rem;
+  letter-spacing: -0.015em;
+  color: var(--kw-ivory);
+}
+
+.kw-drives-item__desc {
+  font-size: 0.91rem;
+  line-height: 1.6;
+  color: var(--kw-text-muted);
+}
+
+/* 4. BEHIND THE CREATIVITY */
+.kw-about-bts {
+  overflow: hidden;
+}

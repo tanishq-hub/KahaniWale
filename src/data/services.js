@@ -1,0 +1,91 @@
+export const agencyPillars = [
+  {
+    id: 'create',
+    index: '01',
+    title: 'CREATE',
+    summary: 'Visual craft designed to give every brand and moment a distinct identity.',
+    image: '/media/images/graphic-identity.jpg',
+    imageAlt: 'Graphic design and brand identity print craft by Kahani Wale',
+    collectionSlug: 'dhandal-graphics',
+    services: [
+      'Logo Design',
+      'Graphic Design',
+      'Reels & Video Production',
+      'Motion Graphics',
+    ],
+  },
+  {
+    id: 'manage',
+    index: '02',
+    title: 'MANAGE',
+    summary: 'Consistent daily stewardship so your channels feel intentional and alive.',
+    image: '/media/images/work-social-campaign.jpg',
+    imageAlt: 'Architectural visual direction for social media content management',
+    collectionSlug: 'out-of-syllabus',
+    services: [
+      'Social Media Management',
+      'Facebook & Instagram Management',
+      'Content Calendars',
+      'Content Strategy',
+    ],
+  },
+  {
+    id: 'strategise',
+    index: '03',
+    title: 'STRATEGISE',
+    summary: 'Structured creative thinking that turns scattered ideas into clear campaigns.',
+    image: '/media/images/service-creative-direction.jpg',
+    imageAlt: 'Kahani Wale creative direction desk and campaign planning treatment boards',
+    collectionSlug: 'nazariye',
+    services: [
+      'Creative Shoots',
+      'Campaign Planning',
+      'Creative Strategy',
+    ],
+  },
+  {
+    id: 'grow',
+    index: '04',
+    title: 'GROW',
+    summary: 'Targeted media execution connecting strong storytelling with measurable reach.',
+    image: '/media/images/service-brand-campaigns.jpg',
+    imageAlt: 'Commercial brand campaign visuals built for audience reach and growth',
+    collectionSlug: 'out-of-syllabus',
+    services: [
+      'Digital Advertising',
+      'Meta Ads',
+      'Performance Marketing',
+    ],
+  },
+];
+
+export const servicesData = [
+  {
+    id: 'create',
+    index: '01',
+    title: 'CREATE',
+    summary: 'Logo Design, Graphic Design, Reels & Video Production, and Motion Graphics.',
+    image: '/media/images/graphic-identity.jpg',
+  },
+  {
+    id: 'manage',
+    index: '02',
+    title: 'MANAGE',
+    summary: 'Social Media Management, Facebook & Instagram Management, Content Calendars, and Content Strategy.',
+    image: '/media/images/work-social-campaign.jpg',
+  },
+  {
+    id: 'strategise',
+    index: '03',
+    title: 'STRATEGISE',
+    summary: 'Creative Shoots, Campaign Planning, and Creative Strategy.',
+    image: '/media/images/service-creative-direction.jpg',
+  },
+  {
+    id: 'grow',
+    index: '04',
+    title: 'GROW',
+    summary: 'Digital Advertising, Meta Ads, and Performance Marketing.',
+    image: '/media/images/service-brand-campaigns.jpg',
+  },
+];

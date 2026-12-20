@@ -1,66 +1,51 @@
-/* ==========================================================================
-   Global Base Styles — Mobile-First Editorial Print Aesthetic
-   ========================================================================== */
+@import './tokens.css';
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
+  scroll-behavior: smooth;
   font-size: 16px;
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: auto;
+  background-color: var(--kw-pine-deep);
+  color: var(--kw-text-light);
 }
 
 body {
-  margin: 0;
-  min-height: var(--viewport-full);
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--leading-normal);
-  letter-spacing: var(--tracking-normal);
+  font-family: var(--font-body);
+  background-color: var(--kw-pine-deep);
+  color: var(--kw-text-light);
+  line-height: 1.6;
   overflow-x: clip;
+  min-height: 100vh;
 }
 
-#root {
-  position: relative;
-  z-index: var(--z-base);
-  min-height: var(--viewport-full);
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-weight: var(--font-weight-regular);
-  font-variation-settings: 'opsz' 72;
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
-  color: inherit;
-  overflow-wrap: break-word;
-}
-
-p {
-  margin: 0;
-  overflow-wrap: break-word;
-}
-
-.responsive-picture {
+img,
+picture,
+video,
+iframe {
   display: block;
-  width: 100%;
-  height: 100%;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 a {
@@ -70,37 +55,262 @@ a {
 
 ul,
 ol {
-  margin: 0;
-  padding: 0;
   list-style: none;
 }
 
-button {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
 :focus-visible {
-  outline: 2px solid var(--color-brand-green);
+  outline: 2px solid var(--kw-gold);
   outline-offset: 3px;
 }
 
-::selection {
-  background-color: var(--color-brand-green);
-  color: var(--color-bg-white);
-}
-
-.container {
+/* Container & Layout Rhythm */
+.kw-container {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: var(--space-gutter);
+  padding-inline: var(--gutter);
 }
 
+.kw-section {
+  padding-block: var(--section-py);
+  position: relative;
+}
+
+.kw-surface-dark {
+  background-color: var(--kw-pine-deep);
+  color: var(--kw-text-light);
+}
+
+.kw-surface-pine {
+  background-color: var(--kw-pine);
+  color: var(--kw-text-light);
+}
+
+.kw-surface-abyss {
+  background-color: var(--kw-pine-abyss);
+  color: var(--kw-text-light);
+}
+
+.kw-surface-ivory {
+  background-color: var(--kw-ivory);
+  color: var(--kw-ink-on-light);
+}
+
+.kw-surface-sand {
+  background-color: var(--kw-ivory-warm);
+  color: var(--kw-ink-on-light);
+}
+
+/* Typography Scale */
+.kw-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--kw-gold);
+}
+
+.kw-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 1.5rem;
+  height: 1px;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.kw-surface-ivory .kw-eyebrow,
+.kw-surface-sand .kw-eyebrow {
+  color: var(--kw-pine);
+}
+
+.kw-display-xl {
+  font-family: var(--font-hero);
+  font-weight: 400;
+  font-size: clamp(2.85rem, 6.1vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.kw-display-lg {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.kw-display-md {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.45rem, 2.3vw, 2.05rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.kw-em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--kw-gold);
+  padding-right: 0.08em;
+}
+
+.kw-surface-ivory .kw-em,
+.kw-surface-sand .kw-em {
+  color: var(--kw-pine);
+}
+
+.kw-accent-tone {
+  color: var(--kw-amber);
+}
+
+.kw-surface-ivory .kw-accent-tone,
+.kw-surface-sand .kw-accent-tone {
+  color: var(--kw-pine);
+}
+
+.kw-mono-meta {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.kw-lead {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.62;
+  letter-spacing: -0.005em;
+  max-width: 54ch;
+}
+
+/* Editorial Buttons (Cabinet Grotesk medium UI labels) */
+.kw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 46px;
+  padding: 0.78rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-sharp);
+  border: 1px solid transparent;
+  transition:
+    background-color var(--dur-fast) var(--ease-editorial),
+    color var(--dur-fast) var(--ease-editorial),
+    border-color var(--dur-fast) var(--ease-editorial),
+    transform var(--dur-fast) var(--ease-editorial);
+}
+
+.kw-btn svg {
+  transition: transform var(--dur-fast) var(--ease-editorial);
+  flex-shrink: 0;
+}
+
+.kw-btn:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.kw-btn-primary {
+  background-color: var(--kw-amber);
+  color: var(--kw-pine-abyss);
+  border-color: var(--kw-amber);
+}
+
+.kw-btn-primary:hover {
+  background-color: var(--kw-gold);
+  border-color: var(--kw-gold);
+}
+
+.kw-btn-outline-light {
+  background-color: rgba(14, 38, 38, 0.45);
+  color: var(--kw-gold-bright);
+  border-color: var(--kw-line-dark-strong);
+  backdrop-filter: blur(8px);
+}
+
+.kw-btn-outline-light:hover {
+  background-color: var(--kw-gold);
+  color: var(--kw-pine-abyss);
+  border-color: var(--kw-gold);
+}
+
+.kw-btn-outline-dark {
+  background-color: transparent;
+  color: var(--kw-pine-deep);
+  border-color: var(--kw-pine);
+}
+
+.kw-btn-outline-dark:hover {
+  background-color: var(--kw-pine);
+  color: var(--kw-gold-bright);
+}
+
+/* Scroll Reveal Choreography */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity var(--dur-med) var(--ease-editorial),
+    transform var(--dur-med) var(--ease-editorial);
+}
+
+[data-reveal='visible'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kw-image-reveal {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--kw-pine-abyss);
+}
+
+.kw-image-reveal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--ease-editorial);
+}
+
+.kw-card-hover:hover .kw-image-reveal img,
+.kw-image-reveal:hover img {
+  transform: scale(1.045);
+}
+
+/* Film grain texture (extremely subtle, pure CSS SVG noise) */
+.kw-grain-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Page Transition Curtain */
+.kw-page-enter {
+  animation: kwPageFade 480ms var(--ease-editorial) backwards;
+}
+
+@keyframes kwPageFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Screen-reader only */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -117,12 +327,16 @@ button {
   html {
     scroll-behavior: auto;
   }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .kw-page-enter,
+  .kw-image-reveal img,
+  .kw-btn,
+  .kw-btn svg {
+    animation: none;
+    transition: none;
   }
 }

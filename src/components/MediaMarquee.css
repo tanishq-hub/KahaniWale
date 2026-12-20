@@ -1,0 +1,258 @@
+.kw-marquee {
+  --kw-marquee-gap: clamp(0.55rem, 0.9vw, 0.8rem);
+  --kw-marquee-aspect: 9 / 16;
+  --kw-marquee-tile-w: 162px;
+  --kw-marquee-width-scale: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (max-width: 359px) {
+  .kw-marquee {
+    /* Keep ~2 reels simultaneously in 9:16 on 320px screens */
+    --kw-marquee-tile-w: 148px;
+  }
+}
+
+@media (min-width: 768px) {
+  .kw-marquee {
+    /* 216 x 384px on tablets */
+    --kw-marquee-tile-w: 216px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kw-marquee {
+    /* 270 x 480px on desktop */
+    --kw-marquee-tile-w: 270px;
+  }
+}
+
+.kw-marquee__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.kw-marquee__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.kw-marquee__ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 38px;
+  height: 38px;
+  padding-inline: 0.55rem;
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition:
+    background-color var(--dur-fast) var(--ease-editorial),
+    color var(--dur-fast) var(--ease-editorial),
+    border-color var(--dur-fast) var(--ease-editorial);
+}
+
+.kw-marquee--light .kw-marquee__ctrl-btn {
+  border: 1px solid var(--kw-line-light-strong);
+  color: var(--kw-pine-deep);
+  background-color: transparent;
+}
+
+.kw-marquee--light .kw-marquee__ctrl-btn:hover {
+  background-color: var(--kw-pine);
+  border-color: var(--kw-pine);
+  color: var(--kw-gold-bright);
+}
+
+.kw-marquee--dark .kw-marquee__ctrl-btn {
+  border: 1px solid var(--kw-line-dark-strong);
+  color: var(--kw-gold-bright);
+  background-color: rgba(14, 38, 38, 0.5);
+}
+
+.kw-marquee--dark .kw-marquee__ctrl-btn:hover {
+  background-color: var(--kw-gold);
+  border-color: var(--kw-gold);
+  color: var(--kw-pine-abyss);
+}
+
+.kw-marquee__ctrl-btn--motion {
+  padding-inline: 0.75rem;
+}
+
+.kw-marquee__viewport {
+  width: 100%;
+  overflow: hidden;
+  contain: layout style;
+  container-type: inline-size;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.kw-marquee__viewport--dragging {
+  cursor: grabbing;
+}
+
+.kw-marquee__track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.kw-marquee__set {
+  display: flex;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: var(--kw-marquee-gap);
+  padding-right: var(--kw-marquee-gap);
+}
+
+.kw-marquee__item {
+  flex: 0 0 auto;
+  contain: layout style paint;
+  width: calc(var(--kw-marquee-tile-w) * var(--kw-marquee-width-scale));
+}
+
+.kw-marquee__tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--kw-marquee-aspect);
+  overflow: hidden;
+  contain: layout style paint;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: var(--kw-pine-abyss);
+  padding: 0;
+}
+
+.kw-marquee--light .kw-marquee__tile--contain {
+  background-color: var(--kw-ivory-warm);
+}
+
+.kw-marquee--dark .kw-marquee__tile--contain {
+  background-color: var(--kw-pine-deep);
+}
+
+.kw-marquee__media-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.kw-marquee__media {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.kw-marquee__poster {
+  position: relative;
+  z-index: 1;
+}
+
+.kw-marquee__video {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 240ms var(--ease-editorial);
+}
+
+.kw-marquee__video--ready {
+  opacity: 1;
+}
+
+.kw-marquee__tile--contain .kw-marquee__media {
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-marquee__video {
+    transition: none;
+  }
+}
+
+/* LOGO MARQUEE VARIANT (TRANSPARENT, BORDERLESS, UNIFORM CONTAINERS) */
+.kw-marquee--logos {
+  --kw-marquee-gap: clamp(1rem, 2.2vw, 2rem);
+  --kw-marquee-tile-w: 108px;
+}
+
+@media (max-width: 359px) {
+  .kw-marquee--logos {
+    --kw-marquee-tile-w: 90px;
+  }
+}
+
+@media (min-width: 768px) {
+  .kw-marquee--logos {
+    --kw-marquee-tile-w: 196px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kw-marquee--logos {
+    --kw-marquee-tile-w: clamp(150px, 12vw, 190px);
+  }
+}
+
+.kw-marquee__item--logo {
+  width: var(--kw-marquee-tile-w);
+}
+
+.kw-marquee__logo-slot {
+  width: 100%;
+  height: clamp(44px, 4.4vw, 58px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.kw-marquee__logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+
+.kw-marquee__logo-wordmark {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(0.88rem, 1.35vw, 1.12rem);
+  letter-spacing: 0.04em;
+  color: var(--kw-pine);
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
+.kw-marquee--logos.kw-marquee--dark .kw-marquee__logo-wordmark {
+  color: var(--kw-gold);
+}
